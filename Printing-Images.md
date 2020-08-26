@@ -1,0 +1,60 @@
+
+
+# Requirements
+* one image.
+* one Bitonal implementation algorithm to define the dithering.
+* one ImageWrapperInterface implementation to determine the command set to be used.
+
+## The image 
+One regular image (png, jpg...)
+
+
+## The Bitonal  implementation algorithm
+We have two buitin implementation for this:
+
+BitonalThreshold:
+
+![output](../blob/master/sample_images/threshould.png?raw=true "output")
+```java
+// using bitonal threshold for dithering
+Bitonal algorithm = new BitonalThreshold(); 
+```
+
+BitonalOrderedDither:
+
+![output](../blob/master/sample_images/ordered_dither.png?raw=true "output")
+
+```java
+Bitonal algorithm = new BitonalOrderedDither();
+```
+
+[Dithering sample](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/dithering/src/main/java/DitheringSample.java)
+
+## The ImageWrapperInterface implementation
+As you can see, we have three implementation, but wich one is the best choice?
+To answer this you need to know about your printer cababilities and what of this works better for you, you can test printer speed and quality of the printed image. Personally, my preference of use is RasterBitImageWrapper, then GraphicsImageWrapper and than BitImageWrapper,
+
+### RasterBitImageWrapper
+This implementation of ImageWrapperInterface uses esc/pos sequence: "GS 'v' '0'"
+
+```java
+RasterBitImageWrapper imageWrapper = new RasterBitImageWrapper();
+```
+[sample RasterBitImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/raster-image/src/main/java/RasterImageSample.java)
+
+
+###  GraphicsImageWrapper
+This implementation of ImageWrapperInterface uses esc/pos sequence: "GS(L"
+
+```java
+GraphicsImageWrapper imageWrapper = new GraphicsImageWrapper();
+```
+[sample GraphicsImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/graphics-image/src/main/java/GraphicsImageSample.java)
+
+###  BitImageWrapper
+This implementation of ImageWrapperInterface uses esc/pos sequence: "ESC '*'"
+
+```java
+BitImageWrapper imageWrapper = new BitImageWrapper();
+```
+[sample BitImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/bitimage/src/main/java/BitImageSample.java)
