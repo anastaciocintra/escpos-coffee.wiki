@@ -1,0 +1,1 @@
+The Api documentation can be found [here](https://anastaciocintra.github.io/escpos-coffee/apidocs/)
