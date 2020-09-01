@@ -99,10 +99,17 @@ But, in some cases, we need to test all possibilities combined and, analise diff
 | 64 | "cp037" |  
 
 ## Character code table hack
-At last you can print a range of characters (0..255) for one code of table of the printer. With this tool, you can test the possibilities of expected characters versus printed characters.
+At last you can print a range of characters (0..255) for one code table. With this tool, you can test the "expected characters" versus "printed characters".
 For example, searching on the google, you can get the `cp860 code page` and discover that for code 128, the expected character is `'Ç'`, and test if your printer is really printing as expected by the this command: `printCodeTable(escpos,3, 128,128);`
+and the output printing should be like this:
 
+```text
+character code table for code [3], 
+between 128 and 128
+Ç  
+```
 
+Use the function bellow
 
 ```java
     void printCodeTable(EscPos escpos, int codeTable, int codMin, int codMax) throws IOException {
