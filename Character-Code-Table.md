@@ -98,8 +98,15 @@ But, in some cases, we need to test all possibilities combined and, analise diff
 | 64 | "cp860" |  
 | 64 | "cp037" |  
 
+# Hacks
+Using the tools below, you can check specifically if the printer is printing correctly as expected by printer's documentation.
+And you can test if one determined Java charset table is working as expected too.
+
+Then, with the diagnoses, you can take more assertive decisions, such as configure the printer's hardware or apply some firmware or review the java environment settings.
+ 
 ## Character code table hack
-At last you can print a range of characters (0..255) for one code table. With this tool, you can test the "expected characters" versus "printed characters".
+
+Here, you can print a range of characters (0..255) for one code table. With this tool, you can test the "expected characters" versus "printed characters".
 For example, searching on the google, you can get the `cp860 code page` and discover that for code 128, the expected character is `'Ç'`, and test if your printer is really printing as expected by the this command: `printCodeTable(escpos,3, 128,128);`
 and the output printing should be like this:
 
@@ -137,4 +144,41 @@ Or you can print only extended character set (128..255)
 ```java
 printCodeTable(escpos,3, 128,255);
 ```
- 
+## Java Encoding Hack
+
+Ok, on **Character code table hack** session we saw how to check expected versus printed character on the escpos printer.
+Now you can make in the same way, check expected versus printed character not on the printer, but on terminal.
+
+Giving the same case as above, searching on the google, you can get the `cp860 code page` and discover that for code 128, the expected character is `'Ç'`, and test if your terminal is really printing as expected by the this command: `terminalPrintJavaCharSet("860",128,128);`
+and the output printing should be like this:
+
+```text
+List of Java CharSet for charsetName = "860", between 128 and 128
+code = [128] = char [Ç]
+```
+
+Use the function bellow
+
+```java
+    void terminalPrintJavaCharSet(String charSetName, int codMin, int codMax) throws UnsupportedEncodingException {
+        System.out.println(String.format("List of Java CharSet for charsetName = \"%s\", " +
+                "between %d and %d", charSetName, codMin, codMax));
+        byte[] bytes = new byte[1];
+        for (int code = codMin; code <= codMax; code++) {
+            bytes[0] = (byte) code;
+            System.out.println(String.format("code = [%d] = char [%s]", code, new String(bytes, charSetName)));
+
+        }
+    }
+```
+
+### Usages
+Imagine that you want to know all characters of charset (`cp860`), then you can make like this:
+```java
+terminalPrintJavaCharSet("cp860",1,255);
+```
+Or you can print only extended character set (128..255)
+```java
+terminalPrintJavaCharSet("cp860",128,255);
+```
+
