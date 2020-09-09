@@ -58,3 +58,13 @@ This implementation of ImageWrapperInterface uses esc/pos sequence: "ESC '*'"
 BitImageWrapper imageWrapper = new BitImageWrapper();
 ```
 [sample BitImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/bitimage/src/main/java/BitImageSample.java)
+
+### extensive images
+if you whant to print ample images like one long receipt, then take a look at [Slice image sample](https://github.com/anastaciocintra/escpos-coffee-samples/tree/master/miscellaneous/sliceimage)
+
+
+
+
+
+
+
