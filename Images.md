@@ -60,7 +60,18 @@ BitImageWrapper imageWrapper = new BitImageWrapper();
 [sample BitImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/bitimage/src/main/java/BitImageSample.java)
 
 ### extensive images
-if you whant to print ample images like one long receipt, then take a look at [Slice image sample](https://github.com/anastaciocintra/escpos-coffee-samples/tree/master/miscellaneous/sliceimage)
+if you whant to print ample images like one long image receipt, then take a look at [Slice image sample](https://github.com/anastaciocintra/escpos-coffee-samples/tree/master/miscellaneous/sliceimage) to see how to use the ImageHelper class
+```java
+
+        ImageHelper helper = new ImageHelper();
+        Bitonal algorithm = new BitonalThreshold();
+        GraphicsImageWrapper imageWrapper = new GraphicsImageWrapper();
+        helper.write(escPos, new CoffeeImageImpl(image),imageWrapper,algorithm);
+
+        escPos.feed(5).cut(EscPos.CutMode.FULL);
+        escPos.close();
+  
+```
 
 
 
