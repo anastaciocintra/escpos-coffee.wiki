@@ -60,11 +60,13 @@ escpos.setCharsetName("ibm860 860 cp860 csIBM860 ibm-860"); // wrong
         escpos.writeLF("Some Portuguese special characters: çÇÃãõà");
 
 ```
-
+### As you can see, the manual configuration needs two commands:
+1. Configure the printer character table - `escpos.setPrinterCharacterTable(3);`
+1. Configure the java charset - `escpos.setCharsetName("cp860");`
 
 ## Trobleshooting
 Generally, on the printer's programming manual, it shows the name of the code of java encoding or canonical name.
-as below, the bellow (supposed) printer have the name of encoding:  `(3 - "CP860") and (64 - "CP037") `
+as in the example table below, the (supposed) printer have the name of encoding for Portuguese:  `(3 - "CP860") and (64 - "CP037") `
 
 |Code | Description |
 | --- | --- |
@@ -90,7 +92,7 @@ OR
 ``` 
 
  
-But, in some cases, we need to test all possibilities combined and, analise differences of printing results and choose the best option.
+But, in some cases, we need to test all possibilities combined, analise differences of printing results and choose the best option.
 | escpos.setPrinterCharacterTable | escpos.setCharsetName |
 | --- | --- |
 | 3 | "cp860" |  
@@ -105,6 +107,7 @@ And you can test if one determined Java charset table is working as expected too
 Then, with the diagnoses, you can take more assertive decisions, such as configure the printer's hardware or apply some firmware or review the java environment settings.
  
 ## Character code table hack
+Aditional and comparative reference from [Epson site](https://www.epson-biz.com/modules/ref_charcode_en/index.php?content_id=10)
 
 Here, you can print a range of characters (0..255) for one code table. With this tool, you can test the "expected characters" versus "printed characters".
 For example, searching on the google, you can get the `cp860 code page` and discover that for code 128, the expected character is `'Ç'`, and test if your printer is really printing as expected by the this command: `printCodeTable(escpos,3, 128,128);`
