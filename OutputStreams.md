@@ -50,7 +50,7 @@ escpos.close();
 ```
 [get source-code like this](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/tcpip-stream/src/main/java/TcpIpSample.java)
 
-# Other OutputStreams finded on samples
+# Other OutputStreams found on samples
 For now can be used, but are still considered beta version:
 
 ## UsbStream
