@@ -32,7 +32,8 @@ Bitonal algorithm = new BitonalOrderedDither();
 
 ## The ImageWrapperInterface implementation
 As you can see, we have three implementation, but wich one is the best choice?
-To answer this you need to know about your printer cababilities and what of this works better for you, you can test printer speed and quality of the printed image. Personally, my preference of use is RasterBitImageWrapper, then GraphicsImageWrapper and than BitImageWrapper,
+To answer this you need to know about your printer cababilities and what of this works better for you, you can test printer speed and quality of the printed image. Personally, my preference of use is RasterBitImageWrapper, then GraphicsImageWrapper and than BitImageWrapper.
+Besides this, not every printer recognizes all three standards and can print unexpected characters.
 
 ### RasterBitImageWrapper
 This implementation of ImageWrapperInterface uses esc/pos sequence: "GS 'v' '0'"
