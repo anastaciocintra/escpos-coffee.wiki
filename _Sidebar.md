@@ -23,7 +23,7 @@
 
 ***
 
-## FAC
+## FAQ
 ### [Character Code Table](Character-Code-Table)
 ### [Escpos Text Styles](Text-Styles)
 
