@@ -22,7 +22,7 @@ repositories {
 Step 2. Add the dependency
 ```
 dependencies {
-    implementation 'com.github.anastaciocintra:escpos-coffee:4.0.1'
+    implementation 'com.github.anastaciocintra:escpos-coffee:4.0.2'
 }
 ```
 
