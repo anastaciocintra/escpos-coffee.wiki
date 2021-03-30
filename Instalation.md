@@ -6,7 +6,7 @@
 <dependency>
   <groupId>com.github.anastaciocintra</groupId>
   <artifactId>escpos-coffee</artifactId>
-  <version>4.0.2</version>
+  <version>4.0.3</version>
 </dependency>
 ```
 
@@ -22,7 +22,7 @@ repositories {
 Step 2. Add the dependency
 ```
 dependencies {
-    implementation 'com.github.anastaciocintra:escpos-coffee:4.0.2'
+    implementation 'com.github.anastaciocintra:escpos-coffee:4.0.3'
 }
 ```
 
