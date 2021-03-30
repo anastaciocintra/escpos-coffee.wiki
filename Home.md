@@ -14,8 +14,8 @@ It is a java library that write ESC/POS commands to one OutputStream.
 # Output Streams
 | Stream | Version
 | --- | --- |
-| PrinterOutputStream | Implementation On lib
-| TcpIpOutputStream | Implementation On lib
+| PrinterOutputStream | native on lib
+| TcpIpOutputStream | native on lib
 | UsbStream | Implementation on Samples 
 | SerialStream | Implementation on Samples
 
