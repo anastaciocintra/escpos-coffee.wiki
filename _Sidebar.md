@@ -8,10 +8,6 @@
 
 ***
 
-## [Escpos Coffee JavaDoc](https://anastaciocintra.github.io/escpos-coffee/apidocs/)
-
-***
-
 ## [Output Streams](OutputStreams)
 
 ***
