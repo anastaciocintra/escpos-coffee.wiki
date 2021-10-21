@@ -58,7 +58,9 @@ then, is better test. Read more on [Wiki Images (session - The ImageWrapperInter
 
 ```
  BitImageWrapper imageWrapper = new BitImageWrapper();
+ // or
  RasterBitImageWrapper imageWrapper = new RasterBitImageWrapper();
+ // or
  GraphicsImageWrapper imageWrapper = new GraphicsImageWrapper();
 ```
 
