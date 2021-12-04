@@ -10,9 +10,12 @@ The function escpos.setCharacterCodeTable have the most common codes used to con
 
 Unfortunately other models can have slight different codes, and the printer output can be unreadable. In this case we need to manually configure the character code table.
 
-## Manually configure the character code table
+# Manually configure the character code table
+The manual configuration needs two steps:
+1. Configure the printer character table
+1. Configure the java charset
 
-Requirements:
+## Requirements:
 * Find on your printer's programming manual the session `Esc t n` with title "Character code table" or similar description with one table like this:
 
 ### Character code table
@@ -25,7 +28,7 @@ Requirements:
 | 4 |  CP863 (Canadian-French) | 
 | n |  n-description | 
 
-* Take a look at [Java 8 Supported Encoding ](https://docs.oracle.com/javase/8/docs/technotes/guides/intl/encoding.doc.html) 
+
 
 ### Suppose that you need to configure your printer to print Portuguese characters and accents. 
 As you can see, on the table above, the code for Portuguese (on this printer) is 3. You can configure the character table for Portuguese with command below:
@@ -60,11 +63,11 @@ escpos.setCharsetName("ibm860 860 cp860 csIBM860 ibm-860"); // wrong
         escpos.writeLF("Some Portuguese special characters: çÇÃãõà");
 
 ```
-### As you can see, the manual configuration needs two commands:
+### In summary, the manual configuration needs two commands:
 1. Configure the printer character table - `escpos.setPrinterCharacterTable(3);`
 1. Configure the java charset - `escpos.setCharsetName("cp860");`
 
-## Trobleshooting
+# Trobleshooting
 Generally, on the printer's programming manual, it shows the name of the code of java encoding or canonical name.
 as in the example table below, the (supposed) printer have the name of encoding for Portuguese:  `(3 - "CP860") and (64 - "CP037") `
 
