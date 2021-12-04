@@ -45,7 +45,7 @@ The Snapshot versions are desenv, test or unstable versions.
 
 To enable you to use SNAPSHOT versions of escpos-coffee library, you need to configure the pom.xml:
 
-```
+```xml
     <repositories>
         <repository>
             <id>oss.sonatype.org-snapshot</id>
