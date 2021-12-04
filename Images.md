@@ -31,9 +31,6 @@ Bitonal algorithm = new BitonalOrderedDither();
 [Dithering sample](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/dithering/src/main/java/DitheringSample.java)
 
 ## The ImageWrapperInterface implementation
-As you can see, we have three implementation, but wich one is the best choice?
-To answer this you need to know about your printer cababilities and what of this works better for you, you can test printer speed and quality of the printed image. Personally, my preference of use is RasterBitImageWrapper, then GraphicsImageWrapper and than BitImageWrapper.
-Besides this, not every printer recognizes all three standards and can print unexpected characters.
 
 ### RasterBitImageWrapper
 This implementation of ImageWrapperInterface uses esc/pos sequence: "GS 'v' '0'"
@@ -60,8 +57,14 @@ BitImageWrapper imageWrapper = new BitImageWrapper();
 ```
 [sample BitImageWrapper](https://github.com/anastaciocintra/escpos-coffee-samples/blob/master/usual/bitimage/src/main/java/BitImageSample.java)
 
-### extensive images
-if you whant to print ample images like one long image receipt, then take a look at [Slice image sample](https://github.com/anastaciocintra/escpos-coffee-samples/tree/master/miscellaneous/sliceimage) to see how to use the ImageHelper class
+As you can see, we have three implementation, but wich one is the best choice?
+To answer this you need to know about your printer cababilities and what of this works better for you, you can test printer speed and quality of the printed image. Personally, my preference of use is RasterBitImageWrapper, then GraphicsImageWrapper and than BitImageWrapper.
+Besides this, not every printer recognizes all three standards and can print unexpected characters.
+
+
+
+## extensive images
+if you want to print ample(big) images like  longs jpg/pdf receipts, then take a look at [Slice image sample](https://github.com/anastaciocintra/escpos-coffee-samples/tree/master/miscellaneous/sliceimage) to see how to use the ImageHelper class
 ```java
 
         ImageHelper helper = new ImageHelper();
