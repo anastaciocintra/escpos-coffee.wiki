@@ -14,7 +14,7 @@ Supply outputStream to any installed printer.
 | Android | no |
 
 ### Listing all installed printers
-```
+```java
 String[] printServicesNames = PrinterOutputStream.getListPrintServicesNames();
 for (String printServiceName : printServicesNames) {
     System.out.println(printServiceName);
@@ -22,7 +22,7 @@ for (String printServiceName : printServicesNames) {
 ```
 
 ### Using the PrinterOutputStream
-```
+```java
 escpos = new EscPos(new PrinterOutputStream("your printer name obtained above"));
 escpos.writeLF("Hello PrinterOutputStream");;
 // do not forget to close...
@@ -42,7 +42,7 @@ If you have one Ethernet printer, you can use TcpIpOutputStream
 
 
 ### Using the TcpIpOutputStream
-```
+```java
 TcpIpOutputStream outputStream = new TcpIpOutputStream(host,port)
 EscPos escpos = new EscPos(outputStream);
 escpos.writeLF("Hello TcpIpOutputStream");
