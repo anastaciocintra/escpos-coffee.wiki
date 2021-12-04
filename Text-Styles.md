@@ -51,7 +51,7 @@ escpos.feed(5).cut(EscPos.CutMode.FULL);
 escpos.close();
 ``` 
 
-# PrintModeStyle
+# PrintModeStyle (plan B)
 If your printer isn't compatible with Style commands, alternativelly, you can try to use the PrintModeStyle,
 but it doesn't have all features of Style.  
 
