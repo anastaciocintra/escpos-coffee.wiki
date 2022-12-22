@@ -8,20 +8,20 @@
 
 ***
 
-## [Output Streams](OutputStreams)
+## [Output Streams](wiki/OutputStreams)
 
 ***
 
 ## Input
-### [Images](Images)
-### [Html/Css](HTML-CSS)
+### [Images](wiki/Images)
+### [Html/Css](wiki/HTML-CSS)
 ### [Pdf](Printing-Pdf-Content)
 
 ***
 
 ## FAQ
-### [Character Code Table](Character-Code-Table)
-### [Escpos Text Styles](Text-Styles)
+### [Character Code Table](wiki/Character-Code-Table)
+### [Escpos Text Styles](wiki/Text-Styles)
 
 
 
