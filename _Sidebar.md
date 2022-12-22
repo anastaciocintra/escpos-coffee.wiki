@@ -4,7 +4,7 @@
 
 ## About EscPos Coffee
 ### [What is it?](wiki)
-### [Instalation](wiki/Instalation)
+### [Instalation](Instalation)
 
 ***
 
