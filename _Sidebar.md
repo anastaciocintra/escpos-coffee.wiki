@@ -3,7 +3,7 @@
 ***
 
 ## About EscPos Coffee
-### [What is it?](Home)
+### [What is it?](wiki)
 ### [Instalation](Instalation)
 
 ***
